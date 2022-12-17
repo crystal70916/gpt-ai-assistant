@@ -28,17 +28,11 @@ test('COMMAND_VERSION', async () => {
     console.error(err);
   }
   const version = getVersion();
-  expect(getSession(USER_ID).lines.length).toEqual(1); // ['AI']
-  expect(results.length).toEqual(1); // ['Command']
-  expect(results).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({
-        messages: expect.arrayContaining([
-          expect.objectContaining({
-            text: version,
-          }),
-        ]),
-      }),
-    ]),
+  expect(getSession(USER_ID).lines.length).toEqual(1);
+  const replies = results.map(({ messages }) => messages.map(({ text }) => text));
+  expect(replies).toEqual(
+    [
+      [version],
+    ],
   );
 }, TIMEOUT);
