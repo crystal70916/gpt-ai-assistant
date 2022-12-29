@@ -1,18 +1,17 @@
 import {
   afterEach, beforeEach, expect, test,
 } from '@jest/globals';
-import {
-  getPrompt, handleEvents, printPrompts, removePrompt, settings,
-} from '../app/index.js';
+import { getPrompt, handleEvents, removePrompt } from '../app/index.js';
+import { printFormattedRecords } from '../app/records.js';
 import config from '../config/index.js';
-import { createEvents, TIMEOUT, USER_ID } from './utils.js';
+import { createEvents, TIMEOUT, USER_ID_01 } from './utils.js';
 
 beforeEach(() => {
   //
 });
 
 afterEach(() => {
-  removePrompt(USER_ID);
+  removePrompt(USER_ID_01);
 });
 
 test('DEFAULT', async () => {
@@ -25,12 +24,12 @@ test('DEFAULT', async () => {
   } catch (err) {
     console.error(err);
   }
-  expect(getPrompt(USER_ID).lines.length).toEqual(3 * 2);
+  if (config.APP_DEBUG) printFormattedRecords();
+  expect(getPrompt(USER_ID_01).lines.length).toEqual(3 * 2);
   const replies = results.map(({ messages }) => messages.map(({ text }) => text));
   expect(replies).toEqual(
     [
       ['OK!'],
     ],
   );
-  if (config.APP_DEBUG) printPrompts();
 }, TIMEOUT);
