@@ -8,7 +8,7 @@ export default new Command({
   text: t('__COMMAND_TRANSLATE_TO_EN_TEXT'),
   prompt: t('__COMMAND_TRANSLATE_TO_EN_PROMPT'),
   aliases: [
-    '/translate',
-    'Translate',
+    '/translate-to-en',
+    'Translate to EN',
   ],
 });
