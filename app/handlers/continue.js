@@ -16,10 +16,10 @@ const check = (context) => context.isCommand(COMMAND_BOT_CONTINUE);
  */
 const exec = (context) => check(context) && (
   async () => {
-    updateHistory(context.id, (history) => history.records.pop());
+    updateHistory(context.id, (history) => history.erase());
     const prompt = getPrompt(context.userId);
     const { lastSentence } = prompt;
-    if (lastSentence.isEnquiring) prompt.sentences.pop();
+    if (lastSentence.isEnquiring) prompt.erase();
     try {
       const { text, isFinishReasonStop } = await generateCompletion({ prompt: prompt.toString() });
       prompt.patch(text);
